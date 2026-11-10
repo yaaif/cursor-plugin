@@ -1,6 +1,6 @@
 # API keys for MCP → platform APIs
 
-Tenant-scoped opaque credentials (Admin UI: **API Keys**) for downstream systems — primarily MCP tool servers — calling YAA\F platform APIs.
+Tenant-scoped opaque credentials (Admin UI: **API Keys**) for downstream systems — primarily MCP tool servers — calling YAA\F platform APIs. For external-system secrets and tool argument injection, use [credentials.md](credentials.md) instead.
 
 These are **not** inbound MCP OAuth (`mcp:read` / `mcp:chat`), **not** platform S2S (`yaaif-platform-s2s`), **not** email `yeo-`, **not** AI-gateway `ygw-`, and **not** desktop connection keys.
 

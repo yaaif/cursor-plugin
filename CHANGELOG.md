@@ -2,6 +2,29 @@
 
 ## Unreleased
 
+## 1.7.0
+
+- Align all integration packages with platform 1.7.0.
+- npx installs fetch the matching plugin source automatically and stage a stable bundled MCP bridge outside the npx cache; `--plugin-src`, `--plugin-ref`, `--plugin-sha256`, and offline flows remain available for controlled installs.
+- Add isolated per-profile server sessions, endpoint-only profile cloning, and dry-run-first cross-server Scenario draft copy with conflict protection and no bindings, history, provenance, tenant ids, credentials, or tokens.
+- Remove superseded plugin versions after verified updates and move them to per-client backups; `--keep-old-versions` opts out.
+- Make updates transactional: failed installation or verification restores previous plugin files, launchers, managed sources, and native artifacts where backups exist.
+- Add side-effect-free `plugins install` / `plugins update --dry-run` plans covering source, versions, launcher, native actions, and cleanup policy.
+- Add portable multi-server profile bundles with secret-safe validation, dry-run-first imports, conflict protection, and no sessions or tokens.
+- Add dry-run-first complete skill-pack copying with ID/frontmatter remapping, private-key and credential-file exclusion, and destination conflict protection.
+- Add sanitized ambient workflow copying with dependency checks, server ID/credential stripping, and disabled-for-review installation.
+- Add secret-free MCP server connection copying with non-secret header mappings and explicit credential rebinding.
+- Add agent-definition migration with disabled-for-review creation and explicit skill remapping.
+- Add unified dry-run-first catalog migration with dependency ordering, conflict aborts, and no sessions, credentials, bindings, or run history.
+
+## 1.4.0
+
+- Add the shared `yaaif` terminal/CI client and integration contract checks.
+- Add read-only Wiki/Common Wiki/proposal/rebuild and platform-update status/job tools with `yaaif-wiki` and `yaaif-platform-updates` workflows; OpenCode exposes a bounded read-only subset.
+- Add `yaaif_features` backend capability probes and per-feature doctor checks to distinguish missing permissions, older backends, and transport failures.
+- Synchronize docs and file-workflow skills; require Scenario sync preview/apply guidance.
+- Document write-only Credentials, MCP server header mappings, credential profiles, argument injection, and tenant/skill/personal mappings. Scoped API keys remain specific to MCP → YAA\F APIs.
+
 - MCP bridge source now lives in [yaaif/platform-mcp](https://github.com/yaaif/platform-mcp). This repo keeps the Cursor marketplace plugin and the `@yaaif/cursor-mcp` compatibility launcher.
 - `@yaaif/platform-mcp`: command/stdio MCP Package Registry tools — inspect a local codebase, then add/update/remove (`yaaif_desktop_tool_package_publish` / `_update` / `_delete`) and worker install/upgrade/uninstall (`yaaif_desktop_tool_package_install` / `_upgrade` / `_uninstall` / `_worker_status`). HTTP MCP still uses `yaaif_mcp_deployment_*`.
 - `@yaaif/platform-mcp`: login callback page is host-app generic (no Cursor / Claude Code / Codex chip or “return to …” copy).

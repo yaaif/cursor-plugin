@@ -15,23 +15,26 @@ Official Cursor plugin for **customers and partner developers** to build on [YAA
 
 ## Install
 
-Requires **Node.js ≥ 20** and Git. Native `.pkg` / `.msi` / `.deb` packages are
+Requires **Node.js ≥ 20**. Native `.pkg` / `.msi` / `.deb` packages are
 no longer published.
 
 ```bash
 cd ~
-git clone https://github.com/yaaif/cursor-plugin.git
-npx -y @yaaif/platform-mcp@1.3.5 --install --client cursor --plugin-src ./cursor-plugin
+npx -y @yaaif/platform-mcp@1.7.0 --install --client cursor
 ```
 
-The installer asks you to choose hosted `https://platform.yaaif.ai` or another
-YAAIF URL (`--yaaif-url` / `--profile` for scripts).
+The installer downloads the matching `v1.7.0` source and stages a stable bridge
+under `~/.yaaif/cursor/bridge/` (no temporary npx path). It asks you to choose
+hosted `https://platform.yaaif.ai` or another YAAIF URL (`--yaaif-url` /
+`--profile` for scripts). Use `--plugin-src ./cursor-plugin` for a local
+checkout, `--plugin-ref` for another source ref, `--plugin-sha256` for archive
+verification, or `--plugin-source-base-url` for an enterprise mirror.
 
 Then in Cursor: **Plugins → + Add → Add local plugin** → select
 `~/.cursor/plugins/local/yaaif`. Reload the window and run `/yaaif-login` then
 `/yaaif-doctor`.
 
-Air-gap: `npm install -g ./yaaif-platform-mcp-1.3.5.tgz` then
+Air-gap: `npm install -g ./yaaif-platform-mcp-1.7.0.tgz` then
 `yaaif-platform-mcp --install --client cursor --plugin-src ./cursor-plugin --offline`.
 
 `--setup detect|profile|login|whoami|all` remains available after install.
@@ -87,7 +90,7 @@ symlinks/junctions for logos + plugin discovery).
 ```bash
 cd ~
 git clone https://github.com/yaaif/cursor-plugin.git
-npx -y @yaaif/platform-mcp@1.3.5 --install --client cursor --plugin-src ./cursor-plugin --no-login
+npx -y @yaaif/platform-mcp@1.7.0 --install --client cursor --plugin-src ./cursor-plugin --no-login
 ```
 
 Then **Plugins → + Add → Add local plugin** → `~/.cursor/plugins/local/yaaif`.
@@ -111,11 +114,13 @@ Marketplace PCs only receive a new version after that release is **published** t
 ```bash
 cd /path/to/cursor-plugin
 git pull
-npx -y @yaaif/platform-mcp@1.3.5 --install --client cursor --plugin-src . --no-login
+npx -y @yaaif/platform-mcp@1.7.0 --install --client cursor --plugin-src . --no-login
 ```
 
 Then **Developer: Reload Window** and run `/yaaif-doctor`. Profiles under
-`~/.yaaif/cursor/` are kept.
+`~/.yaaif/cursor/` are kept. Successful updates remove superseded staging files
+and move them to `~/.yaaif/cursor/plugin-backups/`; use `--keep-old-versions`
+to opt out. Failed installation or verification restores the previous plugin and launcher configuration before returning the error.
 
 ### After any update
 
@@ -131,13 +136,13 @@ Then **Developer: Reload Window** and run `/yaaif-doctor`. Profiles under
 The MCP bridge is [`@yaaif/platform-mcp`](https://github.com/yaaif/platform-mcp), launched via:
 
 ```json
-{ "command": "npx", "args": ["-y", "@yaaif/platform-mcp@1.3.5", "--client", "cursor"] }
+{ "command": "npx", "args": ["-y", "@yaaif/platform-mcp@1.7.0", "--client", "cursor"] }
 ```
 
 After npm publish:
 
 ```bash
-npx -y @yaaif/platform-mcp@1.3.5 --client cursor
+npx -y @yaaif/platform-mcp@1.7.0 --client cursor
 ```
 
 Requires **Node.js ≥ 20**. No Go toolchain.
@@ -148,6 +153,8 @@ Requires **Node.js ≥ 20**. No Go toolchain.
 |-----------------|--------|
 | `yaaif-auth` / `/yaaif-login` | Platform profile + login + tenant |
 | `yaaif-doctor` / `/yaaif-doctor` | Connectivity / TLS / auth diagnostics |
+| `yaaif-wiki` / `/yaaif-wiki` | Read-only tenant/Common Wiki, proposal and rebuild inspection |
+| `yaaif-platform-updates` / `/yaaif-updates` | Read-only platform version and release-job inspection |
 | `yaaif-plan-usecase` / `/yaaif-plan` | Use-case plan → approve → create Scenario + agents/skills/workflows |
 | `yaaif-scenario` / `/yaaif-scenario` | Create or maintain a Scenario (Agent Spec); Admin UI Open in Cursor |
 | `yaaif-create-skill` / `/yaaif-new-skill` | Author + load skill (prefers platform local lifecycle tools) |
