@@ -10,7 +10,7 @@ from pathlib import Path
 
 CONTRACT = json.loads((Path(__file__).resolve().parents[1] / "plugin-contract.json").read_text(encoding="utf-8"))
 PLUGIN_VERSION = CONTRACT["pluginVersions"]["cursor"]
-MCP_PACKAGE = CONTRACT["mcpPackage"]
+MCP_PACKAGE = CONTRACT.get("launcherPackages", {}).get("cursor", CONTRACT["mcpPackage"])
 EXPECTED_SKILLS = tuple(CONTRACT["coreSkills"])
 EXPECTED_COMMANDS = tuple(CONTRACT["commands"])
 
@@ -63,6 +63,9 @@ def check_inventory(root: Path) -> list[str]:
     args = mcp.get("mcpServers", {}).get("yaaif", {}).get("args") or []
     if MCP_PACKAGE not in args:
         errors.append(f"mcp.json does not pin {MCP_PACKAGE}: {args}")
+    wrapper = _load_json(root / "packages/cursor-mcp/package.json")
+    if wrapper["dependencies"]["@yaaif/platform-mcp"] != MCP_PACKAGE.rsplit("@", 1)[1]:
+        errors.append(f"Cursor compatibility launcher must depend on {MCP_PACKAGE}")
 
     credential_guide = skills_dir / "yaaif-create-mcp" / "references" / "credentials.md"
     if not credential_guide.is_file():

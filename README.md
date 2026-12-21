@@ -15,12 +15,11 @@ Official Cursor plugin for **customers and partner developers** to build on [YAA
 
 ## Install
 
-Requires **Node.js ≥ 20**. Native `.pkg` / `.msi` / `.deb` packages are
-no longer published.
+Requires **Node.js ≥ 20**. Marketplace installs launch the published `@yaaif/platform-mcp@1.3.7` bridge. For a local installation, build the prepared 1.7.0 platform-mcp checkout with `npm ci && npm run build` and use its installer.
 
 ```bash
 cd ~
-npx -y @yaaif/platform-mcp@1.7.0 --install --client cursor
+node /path/to/platform-mcp/dist/cli.js --install --client cursor
 ```
 
 The installer downloads the matching `v1.7.0` source and stages a stable bridge
@@ -90,7 +89,7 @@ symlinks/junctions for logos + plugin discovery).
 ```bash
 cd ~
 git clone https://github.com/yaaif/cursor-plugin.git
-npx -y @yaaif/platform-mcp@1.7.0 --install --client cursor --plugin-src ./cursor-plugin --no-login
+node /path/to/platform-mcp/dist/cli.js --install --client cursor --plugin-src ./cursor-plugin --no-login
 ```
 
 Then **Plugins → + Add → Add local plugin** → `~/.cursor/plugins/local/yaaif`.
@@ -114,7 +113,7 @@ Marketplace PCs only receive a new version after that release is **published** t
 ```bash
 cd /path/to/cursor-plugin
 git pull
-npx -y @yaaif/platform-mcp@1.7.0 --install --client cursor --plugin-src . --no-login
+node /path/to/platform-mcp/dist/cli.js --install --client cursor --plugin-src . --no-login
 ```
 
 Then **Developer: Reload Window** and run `/yaaif-doctor`. Profiles under
@@ -136,13 +135,13 @@ to opt out. Failed installation or verification restores the previous plugin and
 The MCP bridge is [`@yaaif/platform-mcp`](https://github.com/yaaif/platform-mcp), launched via:
 
 ```json
-{ "command": "npx", "args": ["-y", "@yaaif/platform-mcp@1.7.0", "--client", "cursor"] }
+{ "command": "npx", "args": ["-y", "@yaaif/platform-mcp@1.3.7", "--client", "cursor"] }
 ```
 
-After npm publish:
+To start the marketplace bridge directly:
 
 ```bash
-npx -y @yaaif/platform-mcp@1.7.0 --client cursor
+npx -y @yaaif/platform-mcp@1.3.7 --client cursor
 ```
 
 Requires **Node.js ≥ 20**. No Go toolchain.
