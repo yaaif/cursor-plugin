@@ -15,14 +15,14 @@ Official Cursor plugin for **customers and partner developers** to build on [YAA
 
 ## Install
 
-Requires **Node.js ≥ 20**. Marketplace installs launch the published `@yaaif/platform-mcp@1.3.7` bridge. For a local installation, build the prepared 1.7.0 platform-mcp checkout with `npm ci && npm run build` and use its installer.
+Requires **Node.js ≥ 20**. Marketplace installs launch the published `@yaaif/platform-mcp@1.7.1` bridge. For a local installation, build a platform-mcp checkout with `npm ci && npm run build` and use its installer.
 
 ```bash
 cd ~
 node /path/to/platform-mcp/dist/cli.js --install --client cursor
 ```
 
-The installer downloads the matching `v1.7.0` source and stages a stable bridge
+The installer downloads the matching `v1.7.1` source and stages a stable bridge
 under `~/.yaaif/cursor/bridge/` (no temporary npx path). It asks you to choose
 hosted `https://platform.yaaif.ai` or another YAAIF URL (`--yaaif-url` /
 `--profile` for scripts). Use `--plugin-src ./cursor-plugin` for a local
@@ -33,7 +33,7 @@ Then in Cursor: **Plugins → + Add → Add local plugin** → select
 `~/.cursor/plugins/local/yaaif`. Reload the window and run `/yaaif-login` then
 `/yaaif-doctor`.
 
-Air-gap: `npm install -g ./yaaif-platform-mcp-1.7.0.tgz` then
+Air-gap: `npm install -g ./yaaif-platform-mcp-1.7.1.tgz` then
 `yaaif-platform-mcp --install --client cursor --plugin-src ./cursor-plugin --offline`.
 
 `--setup detect|profile|login|whoami|all` remains available after install.
@@ -135,13 +135,13 @@ to opt out. Failed installation or verification restores the previous plugin and
 The MCP bridge is [`@yaaif/platform-mcp`](https://github.com/yaaif/platform-mcp), launched via:
 
 ```json
-{ "command": "npx", "args": ["-y", "@yaaif/platform-mcp@1.3.7", "--client", "cursor"] }
+{ "command": "npx", "args": ["-y", "@yaaif/platform-mcp@1.7.1", "--client", "cursor"] }
 ```
 
 To start the marketplace bridge directly:
 
 ```bash
-npx -y @yaaif/platform-mcp@1.3.7 --client cursor
+npx -y @yaaif/platform-mcp@1.7.1 --client cursor
 ```
 
 Requires **Node.js ≥ 20**. No Go toolchain.

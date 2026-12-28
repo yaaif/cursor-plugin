@@ -3,7 +3,7 @@
 Marketplace / local installs launch the published bridge (same pin as Claude / Codex):
 
 ```json
-{ "command": "npx", "args": ["-y", "@yaaif/platform-mcp@1.3.7", "--client", "cursor"] }
+{ "command": "npx", "args": ["-y", "@yaaif/platform-mcp@1.7.1", "--client", "cursor"] }
 ```
 
 Install / profile setup:
@@ -30,7 +30,7 @@ node /path/to/platform-mcp/dist/cli.js --install --client cursor --plugin-src ./
    npm publish --access public
    ```
 
-3. Confirm `npm view @yaaif/platform-mcp version` reports `1.7.0` before relying on marketplace `npx --install`. The legacy `@yaaif/cursor-mcp` package remains a compatibility launcher. Update the Cursor launcher and compatibility dependency together after the package is available.
+3. Confirm `npm view @yaaif/platform-mcp version` reports `1.7.1` before relying on marketplace `npx --install`. The legacy `@yaaif/cursor-mcp` package remains a compatibility launcher. Update the Cursor launcher and compatibility dependency together after the package is available.
 
 Claude Code and Codex marketplace installs start `npx -y @yaaif/platform-mcp@<version> --client claude|codex` and cannot start until this package is on the public registry. After publish, bump the pin in `yaaif/claude-plugin` and `yaaif/codex-plugin` `.mcp.json` files. See [`claude-plugin/docs/npm-publish.md`](https://github.com/yaaif/claude-plugin/blob/main/docs/npm-publish.md).
 
