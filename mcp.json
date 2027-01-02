@@ -2,7 +2,12 @@
   "mcpServers": {
     "yaaif": {
       "command": "npx",
-      "args": ["-y", "@yaaif/platform-mcp@1.7.1", "--client", "cursor"],
+      "args": [
+        "-y",
+        "@yaaif/platform-mcp@1.7.1",
+        "--client",
+        "cursor"
+      ],
       "env": {
         "YAAIF_PLATFORM_PROFILE": "${YAAIF_PLATFORM_PROFILE}",
         "YAAIF_OIDC_AUTHORITY": "${YAAIF_OIDC_AUTHORITY}",
@@ -12,7 +17,9 @@
         "YAAIF_CONTROL_PLANE_BASE_URL": "${YAAIF_CONTROL_PLANE_BASE_URL}",
         "YAAIF_APPROVAL_BASE_URL": "${YAAIF_APPROVAL_BASE_URL}",
         "YAAIF_DEFAULT_TENANT_ID": "${YAAIF_DEFAULT_TENANT_ID}",
-        "YAAIF_EXTRA_CA_FILE": "${YAAIF_EXTRA_CA_FILE}"
+        "YAAIF_EXTRA_CA_FILE": "${YAAIF_EXTRA_CA_FILE}",
+        "YAAIF_CLIENT_CERT_FILE": "${YAAIF_CLIENT_CERT_FILE}",
+        "YAAIF_CLIENT_KEY_FILE": "${YAAIF_CLIENT_KEY_FILE}"
       }
     }
   }

@@ -1,10 +1,14 @@
 {
   "name": "@yaaif/cursor-mcp",
   "version": "1.7.1",
-  "description": "Compatibility launcher for the YAA\\F Cursor MCP bridge.",
+  "description": "Compatibility launcher for the YAA\\F Cursor MCP bridge. Published by BeezLabs US Inc.",
   "type": "module",
   "license": "Apache-2.0",
-  "author": "YAA\\F / BeezLabs",
+  "author": {
+    "name": "Karthikeyan Venkatesan",
+    "email": "kn@beezlabs.com",
+    "url": "https://beezlabs.com"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/yaaif/cursor-plugin.git",

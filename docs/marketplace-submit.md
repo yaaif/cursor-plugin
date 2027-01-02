@@ -4,10 +4,10 @@ Repository: https://github.com/yaaif/cursor-plugin
 
 ## Before submit
 
-- [ ] `.cursor-plugin/plugin.json` has unique `name` (`yaaif`), description, version, **relative** `logo` (`assets/logo.svg`), license
-- [ ] Logo files committed: `assets/logo.svg` and `assets/logo.png` (512×512 PNG fallback)
+- [ ] `.cursor-plugin/plugin.json` has unique `name` (`yaaif`), description, version, **relative** `logo` (`assets/logo.png`), license
+- [ ] Logo committed: `assets/logo.png` (canonical 1024×1024 brand symbol)
 - [ ] Logo QA: after install, Plugins detail shows the YAA\F “Y” icon (not the generic cube). If cube persists for local installs, use rsync copy + **+ Add local plugin** (see README)
-- [ ] Marketplace preview: relative logo resolves via `raw.githubusercontent.com/.../<sha>/assets/logo.svg`
+- [ ] Marketplace preview: relative logo resolves via `raw.githubusercontent.com/.../<sha>/assets/logo.png`
 - [ ] Absolute GitHub raw URL still works as fallback: https://raw.githubusercontent.com/yaaif/cursor-plugin/main/assets/logo.png
 - [ ] `mcp.json` launches `npx -y @yaaif/platform-mcp@1.7.1 --client cursor`
 - [ ] Skills/commands have YAML frontmatter (`yaaif-auth`, `yaaif-plan-usecase`, `yaaif-doctor`, `yaaif-ops-support`, create-*)

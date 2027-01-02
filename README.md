@@ -1,5 +1,7 @@
 # YAA\F Cursor Plugin
 
+**Publisher:** BeezLabs US Inc · **Author:** Karthikeyan Venkatesan (kn@beezlabs.com)
+
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 
 Official Cursor plugin for **customers and partner developers** to build on [YAA\F](https://yaaif.com):
@@ -94,7 +96,7 @@ node /path/to/platform-mcp/dist/cli.js --install --client cursor --plugin-src ./
 
 Then **Plugins → + Add → Add local plugin** → `~/.cursor/plugins/local/yaaif`.
 
-Logo: `assets/logo.svg` (also `assets/logo.png`). Relative path in `plugin.json` — do not rely on a GitHub raw URL for local installs.
+Logo: `assets/logo.png`. Relative path in `plugin.json` — do not rely on a GitHub raw URL for local installs.
 
 For local platform stacks, see [configure-environment.md](docs/configure-environment.md) (`local-hybrid` + ClickHouse for ops telemetry).
 

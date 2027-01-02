@@ -3,3 +3,6 @@
 **/node_modules/
 mcp-server/bin/
 # Bundled MCP entrypoints (optional local launch; marketplace uses npx)
+release/
+__pycache__/
+*.pyc
